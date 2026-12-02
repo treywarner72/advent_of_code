@@ -6,7 +6,7 @@
 using namespace std;
 
 int main() {
-    ifstream in("day1input");
+    ifstream in("input");
     string line;
     unordered_map<int,int> hash;
     priority_queue<pair<int,int>> max;
