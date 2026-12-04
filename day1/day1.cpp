@@ -14,20 +14,18 @@ int main() {
     while (getline(in, line)) {
         int num = stoi(line);
         hash[num]++;
-        max.push({hash[num], num});
     }
     for (auto &[k, v] : hash) {
-        min.push({-v, k});
+        min.push({v, k});
+        max.push({-v, k});
+        if (min.size() > 3) min.pop();
+        if (max.size() > 3) max.pop();
     }
     in.close();
 
     cout << "most repeated:" << endl;
-    set<int> seen;
-    while (seen.size() < 3) {
-        if (!seen.contains(max.top().second)) {
-            seen.insert(max.top().second);
-            cout << max.top().second << ", ";
-        }
+    for (int i =0; i < 3; i ++) {
+        cout << max.top().second << ", ";
         max.pop();
     }
 
