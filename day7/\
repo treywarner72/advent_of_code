@@ -1,0 +1,30 @@
+#include <iostream>
+#include <unordered_map>
+#include <utility>
+
+using namespace std;
+
+unordered_map<string,Position> map;
+
+struct Position {
+    string base;
+    pair<int,int> coords;
+    string from;
+    pair<string, string> between;
+
+    Position(int x, int y) {
+        this->coords = make_pair(x,y);
+    }
+    Position(string from, int x, int y) {
+        this->from = from;
+        this->coords = make_pair(x,y);
+    }
+    Position(string from, string to) {
+        this->between = make_pair(from, to);
+    }
+};
+
+int main() {
+    Position a {0, 1};
+    cout << a.from << endl;
+}
