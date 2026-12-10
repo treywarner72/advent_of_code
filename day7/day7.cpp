@@ -129,19 +129,4 @@ int main() {
 
     cout << "SHOVEL: " <<  pp(map["SHOVEL"].locate()) << endl;
 
-    unordered_set<string> front;
-    unordered_set<string> back;
-
-    for (auto &[k,v] : map) {
-        try {
-            v.locate();
-            front.insert(k);
-        } catch (...) {
-            back.insert(k);
-        }
-    }
-
-    // fint a front to back connection
-    queue<string> to_visit;
-
 }
