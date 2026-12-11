@@ -225,5 +225,4 @@ int main() {
     }
 
     cout << front_border.size() << endl;
-
 }
